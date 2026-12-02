@@ -17,8 +17,7 @@ COPY tsconfig.json ./
 COPY src ./src
 
 # Compile TypeScript to JavaScript
-RUN npx tsc && ls -laR /app/dist
-#RUN npx tsc
+RUN npx tsc
 
 # =============================================================================
 # Stage 2 — Runner
@@ -46,5 +45,4 @@ USER node
 EXPOSE 3000
 
 # Run plain node against the compiled entry point
-CMD ["sh", "-c", "ls -la /app/dist && node dist/src/index.js || node dist/index.js"]
-#CMD ["node", "dist/src/index.js"]
+CMD ["node", "dist/index.js"]
