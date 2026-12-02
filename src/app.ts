@@ -1,4 +1,5 @@
 import express from 'express';
+import { reset } from 'supertest/lib/cookies.js';
 
 export const app = express();
 
@@ -121,6 +122,11 @@ app.get('/api/v1/divide', function (req, res) {
 
   if (!Number.isFinite(a) || !Number.isFinite(b)) {
     res.status(400).json({ error: 'Invalid operands' });
+    return;
+  }
+
+  if (b === 0 ) {
+    res.status(400).json({ error: 'Division by zero' });
     return;
   }
 
